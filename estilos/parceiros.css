@@ -417,3 +417,56 @@
 .clients-infinite-slider:hover .clients-track {
     animation-play-state: paused;
 }
+
+/* Integrações: equilíbrio óptico entre marcas de proporções diferentes. */
+#partners .integration-grid {
+    width: 100%;
+    column-gap: 20px;
+    row-gap: 20px;
+}
+
+#partners .integration-grid .partner-item {
+    width: 205px;
+    height: 90px;
+    padding: 0 5px;
+}
+
+#partners .integration-grid .partner-item img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+#partners .integration-grid img[src$="/confi.png"] { width: 136px; }
+#partners .integration-grid img[src$="/acessorias.png"] { width: 195px; }
+#partners .integration-grid img[src$="/faturagil.png"] { width: 170px; max-height: 170px; }
+#partners .integration-grid img[src$="/contaazul.png"] { width: 185px; }
+
+@media (max-width: 768px) {
+    #partners .integration-grid {
+        max-width: 440px;
+        column-gap: 12px;
+        row-gap: 8px;
+    }
+    #partners .integration-grid .partner-item {
+        width: calc((100% - 12px) / 2);
+        max-width: 205px;
+        height: 72px;
+    }
+    #partners .integration-grid img[src$="/confi.png"] { width: 112px; }
+    #partners .integration-grid img[src$="/acessorias.png"] { width: 160px; }
+    #partners .integration-grid img[src$="/faturagil.png"] { width: 145px; max-height: 145px; }
+    #partners .integration-grid img[src$="/contaazul.png"] { width: 155px; }
+}
+
+/* Mantém o espaçamento original entre as linhas de parceiros. */
+#partners .partner-second-row {
+    width: 100%;
+    margin-top: 30px;
+}
+@media (max-width: 768px) {
+    #partners .partner-second-row { margin-top: 20px; }
+}
