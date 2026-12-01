@@ -1311,7 +1311,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     openModal(promoModal);
                 }
             },
-            5000
+            2000
         );
     }
 
