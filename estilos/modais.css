@@ -168,7 +168,7 @@
 .modal-features-list svg { stroke: var(--secondary-color); width: 18px; height: 18px; flex-shrink: 0; }
 
 /* Promo & Plan Overlays Specifics */
-#promoModalOverlay .modal-container { max-width: 900px; }
+#promoModalOverlay .modal-container { max-width: 900px; max-height: calc(100vh - 40px); overflow-y: auto; }
 #promoModalOverlay .modal-image-column { flex-basis: 50%; display: block !important; }
 #promoModalOverlay .modal-content-column { flex-basis: 50%; padding: 30px 40px; text-align: center; }
 .modal-header-logo { max-height: 85px; max-width: 150px; margin: 0 auto 15px auto; display: block; }
@@ -192,7 +192,7 @@
 #promoModalOverlay .copy-item.whatsapp-style svg { stroke: var(--white-color); }
 #promoModalOverlay .copy-item.whatsapp-style .copy-button { display: none; }
 
-#planModalOverlay .modal-container-small { background: linear-gradient(145deg, var(--white-color), #f0f8ff); overflow: hidden; }
+#planModalOverlay .modal-container-small { background: linear-gradient(145deg, var(--white-color), #f0f8ff); max-height: calc(100vh - 40px); overflow-y: auto; }
 #planModalOverlay .modal-content-column { text-align: center; padding: 30px 35px 35px 35px; }
 #planModalOverlay .modal-header-logo { max-height: 80px; margin-bottom: 10px; }
 #planModalOverlay .modal-tag { background-color: var(--secondary-color); color: var(--white-color); align-self: center; }
