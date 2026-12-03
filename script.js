@@ -587,6 +587,9 @@ document.addEventListener('DOMContentLoaded', function() {
         let currentIndex = 0;
 
         let autoPlayInterval;
+        let isVisible = false;
+        let isHovered = false;
+        const viewport = testimonialWrapper.querySelector('.testimonial-slider-container') || testimonialWrapper;
 
 
         slides.forEach(
@@ -752,7 +755,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
                 if (
-                    !slides.length
+                    slides.length < 2 || !isVisible || isHovered || document.hidden
                 ) {
                     return;
                 }
@@ -796,6 +799,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 'mouseenter',
                 () => {
 
+                    isHovered = true;
                     clearInterval(
                         autoPlayInterval
                     );
@@ -809,15 +813,42 @@ document.addEventListener('DOMContentLoaded', function() {
                 'mouseleave',
                 () => {
 
+                    isHovered = false;
                     startAutoPlay();
 
                 }
             );
 
+        // Só inicia a rotação quando o carrossel realmente entra na tela.
+        // Ao sair da tela ou ocultar a aba, pausa sem perder o depoimento atual.
+        const setVisibility = visible => {
+            if (isVisible === visible) return;
+            isVisible = visible;
+            if (visible) startAutoPlay();
+            else clearInterval(autoPlayInterval);
+        };
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                const entry = entries[entries.length - 1];
+                setVisibility(entry.isIntersecting && entry.intersectionRatio >= 0.35);
+            }, { threshold: [0, 0.35] });
+            observer.observe(viewport);
+        } else {
+            const checkVisibility = () => {
+                const rect = viewport.getBoundingClientRect();
+                const visibleHeight = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+                setVisibility(rect.height > 0 && visibleHeight / rect.height >= 0.35);
+            };
+            window.addEventListener('scroll', checkVisibility, { passive: true });
+            window.addEventListener('resize', checkVisibility);
+            checkVisibility();
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) clearInterval(autoPlayInterval);
+            else startAutoPlay();
+        });
 
         updateDots();
-
-        startAutoPlay();
     }
 
 

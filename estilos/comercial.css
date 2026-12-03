@@ -194,7 +194,7 @@
 
 /* Depoimentos — mesmo visual original, em formato compacto. */
 #clients .section-title {margin-bottom:clamp(22px,3vw,36px)}
-#clients .zc-featured-testimonials {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:0 auto;align-items:stretch}
+
 #clients .testimonial-slide {min-width:0;padding:24px 28px;border-radius:20px;justify-content:flex-start;text-align:center}
 #clients .testimonial-slide::before {font-size:72px;top:6px;left:16px;pointer-events:none}
 #clients .testimonial-logo {width:64px;height:64px;object-fit:cover;margin-bottom:10px;border-width:2px;flex-shrink:0}
@@ -203,7 +203,6 @@
 #clients .star-rating {font-size:.82rem;margin:4px 0 11px}
 #clients .testimonial-text {font-size:.94rem;line-height:1.65;max-width:620px;margin:0;overflow-wrap:anywhere}
 #clients .zc-featured-testimonial .testimonial-text strong {color:#79e4ff;font-weight:700}
-#clients .zc-more-testimonials {font-size:.95rem;font-weight:600;line-height:1.4;text-align:center;color:var(--text-color-light);margin:28px auto 14px}
 #clients .testimonial-wrapper {max-width:900px;padding:0 40px}
 #clients .testimonial-slider-container {max-width:none}
 #clients .testimonial-track > .testimonial-slide {flex:0 0 100%;justify-content:center;padding:20px 30px}
@@ -213,7 +212,7 @@
 #clients .testimonial-wrapper .slider-arrow svg {width:18px;height:18px}
 #clients .testimonial-wrapper .slider-arrow:focus-visible,#clients .testimonial-dots .dot:focus-visible {outline:2px solid #79e4ff;outline-offset:3px}
 @media(max-width:640px){
- #clients .zc-featured-testimonials {grid-template-columns:minmax(0,1fr);gap:14px}
+
  #clients .testimonial-slide {padding:20px 18px}
  #clients .testimonial-logo {width:56px;height:56px}
  #clients .testimonial-text {font-size:.9rem;line-height:1.6}
