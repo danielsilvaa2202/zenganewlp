@@ -5,10 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // O vídeo e os demais recursos continuam funcionando sem outras mudanças.
 
     const overlay = document.getElementById('platformVideoModal');
-    const trigger = document.getElementById('openPlatformVideo');
+    const triggers = document.querySelectorAll('#openPlatformVideo, [data-open-platform-video]');
     const closeButton = document.getElementById('closePlatformVideo');
     const player = document.getElementById('platformVideo');
-    if (!overlay || !trigger || !closeButton || !player) return;
+    if (!overlay || !triggers.length || !closeButton || !player) return;
     let returnFocus = null;
 
     const openVideo = () => {
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
     };
 
-    trigger.addEventListener('click', openVideo);
+    triggers.forEach(trigger => trigger.addEventListener('click', openVideo));
     closeButton.addEventListener('click', closeVideo);
     overlay.addEventListener('click', event => {
         if (event.target === overlay) closeVideo();
