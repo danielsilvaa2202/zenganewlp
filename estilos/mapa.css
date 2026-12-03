@@ -368,10 +368,10 @@
 
 .recognition-title {
     color: #ffffff;
-    font-size: clamp(1.85rem, 3.4vw, 3.05rem);
-    line-height: 1.03;
+    font-size: clamp(1.45rem, 3vw, 2.45rem);
+    line-height: 1.14;
     font-weight: 800;
-    letter-spacing: -1.4px;
+    letter-spacing: -0.035em;
     margin-bottom: 0.85rem;
 }
 
@@ -561,6 +561,12 @@
     }
 }
 
+@media (max-width: 768px) {
+    .recognition-title {
+        font-size: 1.9rem;
+    }
+}
+
 @media (max-width: 600px) {
     .map-stats-column {
         flex-direction: column;
@@ -583,10 +589,6 @@
     .recognition-shell {
         padding: 1.25rem;
         border-radius: 22px;
-    }
-
-    .recognition-title {
-        font-size: 1.9rem;
     }
 
     .recognition-subtitle {
