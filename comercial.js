@@ -38,3 +38,40 @@
     cost.addEventListener('change', () => { cost.value = bounded(cost); update(); });
     update();
 })();
+
+
+/* Indicadores da faixa de credibilidade: anima uma vez ao entrar na tela. */
+(() => {
+    'use strict';
+    const section = document.getElementById('credibilidade');
+    if (!section || !('IntersectionObserver' in window) ||
+        !('requestAnimationFrame' in window)) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+    const counters = Array.from(section.querySelectorAll('[data-zc-count]'))
+        .map(el => ({ el, target: Number(el.dataset.zcCount) }))
+        .filter(item => Number.isSafeInteger(item.target) && item.target > 0);
+    if (!counters.length) return;
+    const duration = 1500;
+    const formatter = new Intl.NumberFormat('pt-BR');
+    const format = value => `+${formatter.format(value)}`;
+    let started = false;
+    const observer = new IntersectionObserver(entries => {
+        if (started || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.25)) return;
+        started = true;
+        observer.disconnect();
+        if (reducedMotion.matches) return;
+        let start;
+        const animate = now => {
+            if (start === undefined) start = now;
+            const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / duration));
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counters.forEach(({ el, target }) => {
+                el.textContent = format(progress === 1 ? target : Math.round(target * eased));
+            });
+            if (progress < 1) window.requestAnimationFrame(animate);
+        };
+        window.requestAnimationFrame(animate);
+    }, { threshold: 0.25 });
+    observer.observe(section);
+})();

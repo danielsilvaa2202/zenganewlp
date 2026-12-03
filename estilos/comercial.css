@@ -225,3 +225,10 @@
  #clients .testimonial-dots .dot {width:9px;height:9px}
 }
 @media(prefers-reduced-motion:reduce){#clients .testimonial-track {transition:none}}
+
+/* Faixa de credibilidade: contadores e destaque Sebrae. */
+#credibilidade .zc-proof-count {font-variant-numeric:tabular-nums;white-space:nowrap}
+#credibilidade .zc-proof-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+#credibilidade .zc-proof-award-highlight {max-width:245px;line-height:1.45;text-wrap:balance}
+#credibilidade .zc-proof-award-highlight b {color:#076983;font-weight:800}
+@media(max-width:480px){#credibilidade .zc-proof-count{font-size:clamp(1.55rem,7vw,2.1rem)}#credibilidade .zc-proof-award-highlight{font-size:.82rem}}
