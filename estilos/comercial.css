@@ -231,3 +231,149 @@
 #credibilidade .zc-proof-award-highlight {max-width:245px;line-height:1.45;text-wrap:balance}
 #credibilidade .zc-proof-award-highlight b {color:#076983;font-weight:800}
 @media(max-width:480px){#credibilidade .zc-proof-count{font-size:clamp(1.55rem,7vw,2.1rem)}#credibilidade .zc-proof-award-highlight{font-size:.82rem}}
+
+/* Zenga na prática — vitrine interativa dos módulos. */
+#our-solutions .zc-module-showcase {
+    max-width: 920px;
+    margin: 0 auto;
+    min-width: 0;
+}
+#our-solutions .zc-showcase-instruction {
+    text-align: center;
+    color: #405c70;
+    font-size: .96rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+#our-solutions .zc-showcase-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+#our-solutions .zc-showcase-tab {
+    appearance: none;
+    min-width: 0;
+    min-height: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #dceaf2;
+    border-radius: 15px;
+    padding: 12px 8px;
+    background: #fff;
+    color: #042c4e;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(4,44,78,.035);
+    transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#our-solutions .zc-showcase-tab svg,
+#our-solutions .zc-showcase-tab i { width: 23px; height: 23px; color: #087ba7; flex-shrink: 0; }
+#our-solutions .zc-showcase-tab:hover { border-color: #0ca5c8; background: #eefaff; }
+#our-solutions .zc-showcase-tab[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(135deg,#042c4e,#075477);
+    border-color: #042c4e;
+    box-shadow: 0 6px 16px rgba(4,44,78,.15);
+}
+#our-solutions .zc-showcase-tab[aria-pressed="true"] svg,
+#our-solutions .zc-showcase-tab[aria-pressed="true"] i { color: #62e5fa; }
+#our-solutions .zc-showcase-tab:focus-visible,
+#our-solutions .zc-showcase-play:focus-visible,
+#our-solutions .zc-showcase-youtube:focus-visible { outline: 3px solid #0ca5c8; outline-offset: 3px; }
+#our-solutions .zc-showcase-demo {
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #dceaf2;
+    border-radius: 24px;
+    box-shadow: 0 14px 38px rgba(4,44,78,.07);
+}
+#our-solutions .zc-showcase-stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 15px;
+    background: #042c4e;
+}
+#our-solutions .zc-showcase-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(6px, 1.5vw, 15px);
+    padding: 12px;
+    color: #fff;
+    background: radial-gradient(ellipse at 82% 10%, rgba(12,192,223,.17), transparent 55%), linear-gradient(145deg,#042c4e,#063b5b);
+}
+#our-solutions .zc-showcase-cover::before,
+#our-solutions .zc-showcase-cover::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(118,228,250,.12);
+    border-radius: 50%;
+    width: 48%;
+    aspect-ratio: 1;
+    pointer-events: none;
+}
+#our-solutions .zc-showcase-cover::before { top: -52%; right: -8%; }
+#our-solutions .zc-showcase-cover::after { bottom: -65%; left: -15%; }
+#our-solutions .zc-showcase-label { color: #73e2fa; font-size: clamp(.65rem,1.4vw,.82rem); letter-spacing: .13em; font-weight: 700; line-height: 1.3; }
+#our-solutions .zc-showcase-play {
+    display: grid;
+    place-items: center;
+    width: clamp(48px,8vw,78px);
+    height: clamp(48px,8vw,78px);
+    flex-shrink: 0;
+    background: rgba(12,192,223,.14);
+    border: 1px solid #49d8ef;
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 0 0 7px rgba(12,192,223,.07);
+    transition: background .2s ease, transform .2s ease;
+}
+#our-solutions .zc-showcase-play:hover { background: #087ba7; transform: scale(1.06); }
+#our-solutions .zc-showcase-play svg { width: 46%; height: 46%; }
+#our-solutions .zc-showcase-cover-title { font-size: clamp(1.1rem,3vw,2rem); font-weight: 700; line-height: 1.2; }
+#our-solutions .zc-showcase-cover-hint { color: #d3e8f2; font-size: clamp(.7rem,1.6vw,.95rem); line-height: 1.3; }
+#our-solutions .zc-showcase-stage iframe { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#our-solutions .zc-showcase-details { padding: 18px 12px 9px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; }
+#our-solutions .zc-showcase-info { flex: 1 1 440px; min-width: 0; }
+#our-solutions .zc-showcase-info h3 { color: #042c4e; font-size: 1.35rem; font-weight: 700; line-height: 1.3; margin: 0 0 5px; }
+#our-solutions .zc-showcase-info p { color: #405c70; font-size: .95rem; line-height: 1.45; font-weight: 600; margin: 0 0 12px; }
+#our-solutions .zc-showcase-info .zc-module-tags { margin: 0; }
+#our-solutions .zc-showcase-youtube { display: inline-flex; gap: 6px; align-items: center; color: #075477; font-size: .83rem; font-weight: 700; text-decoration: none; padding: 5px 0; }
+#our-solutions .zc-showcase-youtube:hover { text-decoration: underline; }
+#our-solutions .zc-showcase-youtube svg, #our-solutions .zc-showcase-youtube i { width: 14px; height: 14px; }
+#our-solutions .zc-module-showcase [hidden] { display: none !important; }
+@media(max-width: 560px) {
+    #our-solutions .zc-showcase-tabs { gap: 7px; margin-bottom: 10px; }
+    #our-solutions .zc-showcase-tab { min-height: 76px; font-size: .78rem; padding: 8px 4px; border-radius: 11px; gap: 5px; }
+    #our-solutions .zc-showcase-tab svg, #our-solutions .zc-showcase-tab i { width: 20px; height: 20px; }
+    #our-solutions .zc-showcase-demo { padding: 7px; border-radius: 17px; }
+    #our-solutions .zc-showcase-stage { border-radius: 10px; min-height: 200px; }
+    #our-solutions .zc-showcase-details { padding: 12px 5px 5px; gap: 8px; }
+    #our-solutions .zc-showcase-info h3 { font-size: 1.15rem; }
+    #our-solutions .zc-showcase-info p { font-size: .86rem; }
+}
+@media(max-width: 350px) {
+    #our-solutions .zc-showcase-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(prefers-reduced-motion: reduce) {
+    #our-solutions .zc-showcase-tab, #our-solutions .zc-showcase-play { transition: none; }
+    #our-solutions .zc-showcase-play:hover { transform: none; }
+}
